@@ -1,0 +1,38 @@
+version: "3.9"
+services:
+  elevator-management:
+    image: shekinah1431/elevatormanagement:s1
+    container_name: elevator-management
+    build: .
+    ports:
+      - "8080:8080"
+      - "8082:8082"
+
+    depends_on:
+      - postgres
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+        - elevator-management-network
+  postgres:
+    image: postgres:15
+    container_name: elevator-management-db
+    environment:
+      POSTGRES_DB: elevatordb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - elevator-management-network
+
+volumes:
+    postgres_data:
+
+networks:
+  elevator-management-network:
+    driver: bridge

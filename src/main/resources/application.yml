@@ -1,0 +1,25 @@
+server:
+  port: 8080
+spring:
+  config:
+    import: application-dev.yml,application-prod.yml
+  profiles:
+    active: dev
+  sql:
+    init:
+      mode: always
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      permittedNumberOfCallsInHalfOpenState: 2
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000
